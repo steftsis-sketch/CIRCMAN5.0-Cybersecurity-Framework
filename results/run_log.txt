@@ -1,0 +1,67 @@
+{
+  "data": {
+    "original_rows": 333156,
+    "after_full_row_dedup": 332337,
+    "unique_nonconflicting_feature_vectors": 30483,
+    "train_rows": 22862,
+    "test_rows": 7621,
+    "class_counts": {
+      "SQL_injection": 14450,
+      "DDoS_HTTP": 10636,
+      "XSS": 3769,
+      "Backdoor": 936,
+      "Ransomware": 575,
+      "MITM": 117
+    }
+  },
+  "attack_classification": {
+    "test_accuracy": 0.9954074268468704,
+    "test_macro_f1": 0.9934978563360338,
+    "test_balanced_accuracy": 0.9923254341520797
+  },
+  "proxy_risk_classification": {
+    "test_accuracy": 0.9942264794646372,
+    "test_macro_f1": 0.9901596755697212,
+    "test_balanced_accuracy": 0.9934619755732612,
+    "training_cv_accuracy_folds": [
+      0.9933079648340113,
+      0.993439181209815,
+      0.9942257217847769
+    ],
+    "training_cv_mean": 0.9936576226095344,
+    "mapping": {
+      "XSS": "Low",
+      "MITM": "Medium",
+      "SQL_injection": "Medium",
+      "DDoS_HTTP": "High",
+      "Backdoor": "High",
+      "Ransomware": "High"
+    },
+    "warning": "Risk target is derived from attack type; these are NOT independently expert-validated Low/Medium/High risk labels."
+  },
+  "bandit": {
+    "runs": 100,
+    "iterations": 300,
+    "epsilon": 0.1,
+    "alpha": 0.3,
+    "beta": 0.1,
+    "gamma": 0.1,
+    "B_def": 0,
+    "B_crypto": 0,
+    "validation_scenarios": 5716,
+    "warning": "No detector-specific outcomes; arms share same reward distribution. Q-values cannot validate detector superiority."
+  },
+  "limitations": [
+    "No benign samples",
+    "All samples are from attack capture files",
+    "Random row split within captures may overestimate out-of-session generalization",
+    "Proxy severity mapping, not independently assessed risk",
+    "Chaos fingerprint replaces threat identifier from original paper",
+    "No observed defence/crypto indicators or detector-specific success rates"
+  ]
+}
+                        method  average_selected_reward  average_selections_per_300  mean_Q_at_30  mean_Q_at_300
+     Traffic Anomaly Detection                 0.304223                       78.34      0.155595       0.269840
+ Email Filtering & AI Analysis                 0.303812                       69.54      0.140560       0.263405
+Signature & Heuristic Analysis                 0.307371                       91.89      0.199219       0.269580
+       User Behavior Analytics                 0.307836                       60.23      0.151226       0.258606

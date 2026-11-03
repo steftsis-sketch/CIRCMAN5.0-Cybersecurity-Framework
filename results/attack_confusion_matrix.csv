@@ -1,0 +1,7 @@
+,Backdoor,DDoS_HTTP,MITM,Ransomware,SQL_injection,XSS
+Backdoor,232,0,0,0,0,2
+DDoS_HTTP,1,2638,0,0,2,18
+MITM,0,0,29,0,0,0
+Ransomware,0,2,0,141,0,1
+SQL_injection,0,0,0,0,3612,1
+XSS,0,8,0,0,0,934
