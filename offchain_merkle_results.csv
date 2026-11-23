@@ -1,0 +1,9 @@
+batch_size,leaf_hash_total_ms,build_ms,preprocess_total_ms,proof_gen_ms,proof_verify_ms,proof_bytes,proof_depth,legitimate_accepted,tampered_rejected,hash_backend,source
+8,6.059454,2.658207,8.717661,0.00036,1.115054,96,3,True,True,pure_python_keccak256,synthetic
+16,12.153572,5.85022,18.003792,0.000411,1.564945,128,4,True,True,pure_python_keccak256,synthetic
+32,24.561396,11.762082,36.323478,0.000471,1.901828,160,5,True,True,pure_python_keccak256,synthetic
+64,48.140551,23.944235,72.084786,0.000537,2.269952,192,6,True,True,pure_python_keccak256,synthetic
+128,94.610785,49.136142,143.746927,0.00061,2.663971,224,7,True,True,pure_python_keccak256,synthetic
+256,209.542723,96.510439,306.053162,0.000656,2.994886,256,8,True,True,pure_python_keccak256,synthetic
+512,423.670852,204.449656,628.120508,0.000736,3.560532,288,9,True,True,pure_python_keccak256,synthetic
+1024,785.739996,393.96558,1179.705576,0.000814,3.955908,320,10,True,True,pure_python_keccak256,synthetic

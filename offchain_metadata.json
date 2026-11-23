@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-11-23T20:35:07.535027+00:00",
+  "experiment": "offchain_merkle",
+  "sizes": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "repeats": 5,
+  "seeded_indices": "(trial*11+3)%n",
+  "keccak_engine": "pure_python_keccak256",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "data_provenance": "deterministic_SYNTHETIC_test_incidents",
+  "methodology": "Median of repetitions; proof times are mean of 1000/30 calls per trial; build excludes leaf hashing",
+  "warning": "Not Ethereum gas or mainnet timing. These are local Python wall-clock measurements."
+}
