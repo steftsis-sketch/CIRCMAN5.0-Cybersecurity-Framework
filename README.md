@@ -1,7 +1,4 @@
 
-
-# CIRCMAN5.0 — Task 5.2
-
 ## A Hybrid Reinforcement Learning and Chaos-Based Framework for Adaptive Cybersecurity Risk Assessment
 
 ### Research Overview
