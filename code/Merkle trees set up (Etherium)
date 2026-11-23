@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+/// @title CIRCMAN5.0 prototype: direct incident hashes vs Merkle batch anchors.
+/// @notice DOMAIN-SEPARATED Merkle tree: leaf=keccak256(0x00||canonicalJSON);
+///         parent=keccak256(0x01||min(left,right)||max(left,right)).
+///         An odd last child is duplicated. Proofs include bytes32 siblings.
+/// @dev Research prototype: no production audit; availability and source authenticity
+///      require separate controls. Never put raw incident data on-chain.
+contract IncidentMerkleRegistry {
+    error Unauthorized();
+    error InvalidData();
+    error DuplicateRecord();
+
+    address public immutable owner;
+    mapping(bytes32 => bool) public registeredIncidents;
+    mapping(bytes32 => uint256) public registeredBatches;
+
+    event IncidentRegistered(bytes32 indexed incidentHash);
+    event BatchRegistered(bytes32 indexed root, uint256 batchSize);
+    event InclusionChecked(bytes32 indexed root, bytes32 indexed incidentHash, bool valid);
+
+    constructor() {
+        owner = msg.sender;
+    }
+
+    modifier onlyOwner() {
+        if (msg.sender != owner) revert Unauthorized();
+        _;
+    }
+
+    /// @notice Baseline: one persistent storage write + event PER incident.
+    function registerIncident(bytes32 incidentHash) external onlyOwner {
+        if (incidentHash == bytes32(0)) revert InvalidData();
+        if (registeredIncidents[incidentHash]) revert DuplicateRecord();
+        registeredIncidents[incidentHash] = true;
+        emit IncidentRegistered(incidentHash);
+    }
+
+    /// @notice Batching: one persistent storage write + event PER batch.
+    function registerBatch(bytes32 root, uint256 batchSize) external onlyOwner {
+        if (root == bytes32(0) || batchSize == 0) revert InvalidData();
+        if (registeredBatches[root] != 0) revert DuplicateRecord();
+        registeredBatches[root] = batchSize;
+        emit BatchRegistered(root, batchSize);
+    }
+
+    function verifyDirect(bytes32 incidentHash) public view returns (bool) {
+        return registeredIncidents[incidentHash];
+    }
+
+    /// @notice Membership only; does not prove incident truth or data availability.
+    function verifyMerkle(bytes32 incidentHash, bytes32[] calldata proof, bytes32 root)
+        public view returns (bool)
+    {
+        if (registeredBatches[root] == 0) return false;
+        bytes32 computed = incidentHash;
+        for (uint256 i = 0; i < proof.length; ++i) {
+            bytes32 sibling = proof[i];
+            if (computed <= sibling) {
+                computed = keccak256(abi.encodePacked(bytes1(0x01), computed, sibling));
+            } else {
+                computed = keccak256(abi.encodePacked(bytes1(0x01), sibling, computed));
+            }
+        }
+        return computed == root;
+    }
+
+    /// @notice Transaction-based readout ONLY for measuring EVM gas usage.
+    ///         In a normal workflow use verifyDirect(...).call (no transaction).
+    function checkDirectAndLog(bytes32 incidentHash) external returns (bool) {
+        bool ok = verifyDirect(incidentHash);
+        emit InclusionChecked(bytes32(0), incidentHash, ok);
+        return ok;
+    }
+
+    /// @notice Transaction-based proof verification ONLY for gas benchmarking.
+    function checkMerkleAndLog(bytes32 incidentHash, bytes32[] calldata proof, bytes32 root)
+        external returns (bool)
+    {
+        bool ok = verifyMerkle(incidentHash, proof, root);
+        emit InclusionChecked(root, incidentHash, ok);
+        return ok;
+    }
+}
